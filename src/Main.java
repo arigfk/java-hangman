@@ -4,6 +4,7 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean play = true;
+        WordProvider wordProvider = new WordProvider();
         System.out.println("----- HANGMAN -----\n");
         int choice;
         while(play) {
@@ -21,6 +22,8 @@ public class Main {
             switch (choice) {
                 case 1 -> {
                     System.out.println("Game started. Good luck!");
+                    String correctWord = wordProvider.getRandomWord();
+                    System.out.println(correctWord);
                 }
 
                 case 2 -> {
