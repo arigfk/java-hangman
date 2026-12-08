@@ -23,7 +23,28 @@ public class Main {
                 case 1 -> {
                     System.out.println("Game started. Good luck!");
                     String correctWord = wordProvider.getRandomWord();
-                    System.out.println(correctWord);
+                    GameRound round = new GameRound(correctWord);
+                    while (!round.isWon() && !round.isLost()) {
+                        System.out.println("Mistakes: " + round.getMistakes() + "/" + round.getMaxMistakes());
+                        System.out.println(round.getMaskedWord());
+                        System.out.print("Enter a letter: ");
+                        String input = scanner.next();
+                        char letter = Character.toLowerCase(input.charAt(0));
+                        if (input.length() != 1  || letter < 'a' || letter > 'z') {
+                            System.out.println("Invalid input! Enter one letter from a to z");
+                            continue;
+                        }
+                        if (round.guessLetter(letter)) {
+                            System.out.println("Good job!");
+                        } else {
+                            System.out.println("Try again!");
+                        }
+                    }
+                    if (round.isWon()) {
+                        System.out.println("Congratulations, you won! Word: " + correctWord);
+                    } else {
+                        System.out.println("You lost! Word: " + correctWord);
+                    }
                 }
 
                 case 2 -> {
