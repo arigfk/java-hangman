@@ -25,8 +25,10 @@ public class Main {
                     String correctWord = wordProvider.getRandomWord();
                     GameRound round = new GameRound(correctWord);
                     while (!round.isWon() && !round.isLost()) {
+                        System.out.println();
+                        DrawHangman.draw(round.getMistakes());
+                        System.out.println("Word: " + round.getMaskedWord());
                         System.out.println("Mistakes: " + round.getMistakes() + "/" + round.getMaxMistakes());
-                        System.out.println(round.getMaskedWord());
                         System.out.println("Used letters: " + round.getUsedLetters());
                         System.out.print("Enter a letter: ");
                         String input = scanner.next();
@@ -50,6 +52,7 @@ public class Main {
                     } else {
                         System.out.println("You lost! Word: " + correctWord);
                     }
+                    DrawHangman.draw(round.getMistakes());
                 }
 
                 case 2 -> {
