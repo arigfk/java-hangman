@@ -51,7 +51,7 @@ public class DrawHangman {
                          +----+
                          |    |
                          O    |
-                        /|\\  |
+                        /|\\   |
                               |
                               |
                          =========
@@ -62,7 +62,7 @@ public class DrawHangman {
                          +----+
                          |    |
                          O    |
-                        /|\\  |
+                        /|\\   |
                         /     |
                               |
                          =========
@@ -73,8 +73,8 @@ public class DrawHangman {
                          +----+
                          |    |
                          O    |
-                        /|\\  |
-                        / \\  |
+                        /|\\   |
+                        / \\   |
                               |
                          =========
                         """);

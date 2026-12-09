@@ -1,10 +1,21 @@
+import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
         boolean play = true;
-        WordProvider wordProvider = new WordProvider();
+        WordProvider wordProvider;
+        try {
+            wordProvider = new WordProvider();
+        } catch (IOException e) {
+            System.out.println("Can't read file: " + e.getMessage());
+            return;
+        }
+        if (!wordProvider.hasWords()) {
+            System.out.println("No words available. Can't start the game");
+            return;
+        }
+        Scanner scanner = new Scanner(System.in);
         System.out.println("----- HANGMAN -----\n");
         int choice;
         while(play) {
@@ -21,8 +32,8 @@ public class Main {
 
             switch (choice) {
                 case 1 -> {
-                    System.out.println("Game started. Good luck!");
                     String correctWord = wordProvider.getRandomWord();
+                    System.out.println("Game started. Good luck!");
                     GameRound round = new GameRound(correctWord);
                     while (!round.isWon() && !round.isLost()) {
                         System.out.println();
@@ -50,6 +61,7 @@ public class Main {
                     if (round.isWon()) {
                         System.out.println("Congratulations, you won! Word: " + correctWord);
                     } else {
+                        System.out.println("Mistakes: " + round.getMaxMistakes() + "/" + round.getMaxMistakes());
                         System.out.println("You lost! Word: " + correctWord);
                     }
                     DrawHangman.draw(round.getMistakes());
