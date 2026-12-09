@@ -27,11 +27,16 @@ public class Main {
                     while (!round.isWon() && !round.isLost()) {
                         System.out.println("Mistakes: " + round.getMistakes() + "/" + round.getMaxMistakes());
                         System.out.println(round.getMaskedWord());
+                        System.out.println("Used letters: " + round.getUsedLetters());
                         System.out.print("Enter a letter: ");
                         String input = scanner.next();
                         char letter = Character.toLowerCase(input.charAt(0));
                         if (input.length() != 1  || letter < 'a' || letter > 'z') {
                             System.out.println("Invalid input! Enter one letter from a to z");
+                            continue;
+                        }
+                        if (round.isLetterUsed(letter)) {
+                            System.out.println("You have already used this letter!");
                             continue;
                         }
                         if (round.guessLetter(letter)) {
