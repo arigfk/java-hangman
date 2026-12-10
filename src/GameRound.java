@@ -37,12 +37,10 @@ public class GameRound {
         return Set.copyOf(usedLetters);
     }
 
-    boolean isLetterUsed(char letter) {
-        return usedLetters.contains(letter);
-    }
-
-    boolean guessLetter(char letter) {
-        usedLetters.add(letter);
+    GuessLetterResult guessLetter(char letter) {
+        if (!usedLetters.add(letter)) {
+            return GuessLetterResult.ALREADY_USED;
+        }
         boolean hasLetter = false;
         for (int i = 0; i < correctWord.length(); i++) {
             char symbol = correctWord.charAt(i);
@@ -52,10 +50,10 @@ public class GameRound {
             }
         }
         if (hasLetter) {
-            return true;
+            return GuessLetterResult.CORRECT;
         } else {
             mistakes++;
-            return false;
+            return GuessLetterResult.INCORRECT;
         }
     }
 

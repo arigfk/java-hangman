@@ -2,6 +2,41 @@ import java.io.IOException;
 import java.util.Scanner;
 
 public class Main {
+
+    private static void startGame(WordProvider wordProvider, Scanner scanner) {
+        String correctWord = wordProvider.getRandomWord();
+        System.out.println("Game started. Good luck!");
+        GameRound round = new GameRound(correctWord);
+        while (!round.isWon() && !round.isLost()) {
+            System.out.println();
+            DrawHangman.draw(round.getMistakes());
+            System.out.println("Word: " + round.getMaskedWord());
+            System.out.println("Mistakes: " + round.getMistakes() + "/" + round.getMaxMistakes());
+            System.out.println("Used letters: " + round.getUsedLetters());
+            System.out.print("Enter a letter: ");
+            String input = scanner.next();
+            char letter = Character.toLowerCase(input.charAt(0));
+            if (input.length() != 1  || letter < 'a' || letter > 'z') {
+                System.out.println("Invalid input! Enter one letter from a to z");
+                continue;
+            }
+            switch (round.guessLetter(letter)) {
+                case CORRECT -> System.out.println("\nGood job!");
+
+                case INCORRECT ->  System.out.println("\nTry again!");
+
+                case ALREADY_USED -> System.out.println("You have already used this letter!");
+            }
+        }
+        if (round.isWon()) {
+            System.out.println("Congratulations, you won! Word: " + correctWord);
+        } else {
+            System.out.println("Mistakes: " + round.getMistakes() + "/" + round.getMaxMistakes());
+            System.out.println("You lost! Word: " + correctWord);
+        }
+        DrawHangman.draw(round.getMistakes());
+    }
+
     public static void main(String[] args) {
         boolean play = true;
         WordProvider wordProvider;
@@ -31,41 +66,7 @@ public class Main {
             }
 
             switch (choice) {
-                case 1 -> {
-                    String correctWord = wordProvider.getRandomWord();
-                    System.out.println("Game started. Good luck!");
-                    GameRound round = new GameRound(correctWord);
-                    while (!round.isWon() && !round.isLost()) {
-                        System.out.println();
-                        DrawHangman.draw(round.getMistakes());
-                        System.out.println("Word: " + round.getMaskedWord());
-                        System.out.println("Mistakes: " + round.getMistakes() + "/" + round.getMaxMistakes());
-                        System.out.println("Used letters: " + round.getUsedLetters());
-                        System.out.print("Enter a letter: ");
-                        String input = scanner.next();
-                        char letter = Character.toLowerCase(input.charAt(0));
-                        if (input.length() != 1  || letter < 'a' || letter > 'z') {
-                            System.out.println("Invalid input! Enter one letter from a to z");
-                            continue;
-                        }
-                        if (round.isLetterUsed(letter)) {
-                            System.out.println("You have already used this letter!");
-                            continue;
-                        }
-                        if (round.guessLetter(letter)) {
-                            System.out.println("Good job!");
-                        } else {
-                            System.out.println("Try again!");
-                        }
-                    }
-                    if (round.isWon()) {
-                        System.out.println("Congratulations, you won! Word: " + correctWord);
-                    } else {
-                        System.out.println("Mistakes: " + round.getMaxMistakes() + "/" + round.getMaxMistakes());
-                        System.out.println("You lost! Word: " + correctWord);
-                    }
-                    DrawHangman.draw(round.getMistakes());
-                }
+                case 1 -> startGame(wordProvider, scanner);
 
                 case 2 -> {
                     System.out.println("Goodbye!");
